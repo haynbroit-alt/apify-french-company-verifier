@@ -1,0 +1,625 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "input": {
+                "type": [
+                    "string",
+                    "object"
+                ],
+                "description": "The input entry exactly as submitted (string, or object with siren/siret/name and optional claims).",
+                "nullable": true,
+                "example": "552032534"
+            },
+            "input_type": {
+                "type": "string",
+                "description": "How the entry was interpreted: siren, siret, name or invalid.",
+                "nullable": true,
+                "example": "siren",
+                "enum": [
+                    "siren",
+                    "siret",
+                    "name",
+                    "invalid"
+                ]
+            },
+            "result": {
+                "type": "string",
+                "description": "Outcome for this entry: found (company verified), not_found, invalid_input (e.g. Luhn check failed) or source_error.",
+                "nullable": true,
+                "example": "found",
+                "enum": [
+                    "found",
+                    "not_found",
+                    "invalid_input",
+                    "source_error"
+                ]
+            },
+            "error": {
+                "type": "string",
+                "description": "Human-readable explanation when result is not 'found'.",
+                "nullable": true,
+                "example": "Invalid SIREN 552032535: the Luhn checksum does not match (typo in the number?)."
+            },
+            "retrieved_at": {
+                "type": "string",
+                "description": "UTC timestamp (ISO 8601) at which the official sources were retrieved.",
+                "nullable": true,
+                "example": "2026-12-29T14:44:39Z"
+            },
+            "identity": {
+                "type": "object",
+                "description": "Official identity of the company as published by Sirene/RNE.",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Full name as published (may include trade name and acronym).",
+                        "nullable": true,
+                        "example": "EXAMPLE COMPANY"
+                    },
+                    "legal_name": {
+                        "type": "string",
+                        "description": "Legal name (denomination or name of the sole trader).",
+                        "nullable": true,
+                        "example": "EXAMPLE COMPANY"
+                    },
+                    "acronym": {
+                        "type": "string",
+                        "description": "Acronym (sigle), if any.",
+                        "nullable": true,
+                        "example": null
+                    },
+                    "siren": {
+                        "type": "string",
+                        "description": "SIREN, 9-digit company identifier.",
+                        "nullable": true,
+                        "example": "123456789"
+                    },
+                    "siret_headquarters": {
+                        "type": "string",
+                        "description": "SIRET of the headquarters establishment, 14 digits.",
+                        "nullable": true,
+                        "example": "12345678900012"
+                    },
+                    "vat_numbers": {
+                        "type": "array",
+                        "description": "French intra-EU VAT numbers published for the company.",
+                        "items": {
+                            "type": "string"
+                        },
+                        "nullable": true,
+                        "example": [
+                            "FR00123456789"
+                        ]
+                    },
+                    "legal_form_code": {
+                        "type": "string",
+                        "description": "INSEE legal category code (categorie juridique, niveau III).",
+                        "nullable": true,
+                        "example": "5710"
+                    },
+                    "legal_form_label": {
+                        "type": "string",
+                        "description": "INSEE label of the legal category.",
+                        "nullable": true,
+                        "example": "SAS, societe par actions simplifiee"
+                    },
+                    "naf_code": {
+                        "type": "string",
+                        "description": "Main activity code, NAF rev. 2.",
+                        "nullable": true,
+                        "example": "62.01Z"
+                    },
+                    "naf_label": {
+                        "type": "string",
+                        "description": "INSEE label of the NAF rev. 2 sub-class.",
+                        "nullable": true,
+                        "example": "Programmation informatique"
+                    },
+                    "naf2025_code": {
+                        "type": "string",
+                        "description": "Main activity code in the NAF 2025 nomenclature, if published.",
+                        "nullable": true,
+                        "example": "62.10Y"
+                    },
+                    "creation_date": {
+                        "type": "string",
+                        "description": "Creation date of the legal unit (YYYY-MM-DD).",
+                        "nullable": true,
+                        "example": "2020-01-15"
+                    },
+                    "closure_date": {
+                        "type": "string",
+                        "description": "Closure date of the legal unit, if ceased.",
+                        "nullable": true,
+                        "example": null
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "Administrative status: active or closed.",
+                        "nullable": true,
+                        "example": "active"
+                    },
+                    "headquarters_address": {
+                        "type": "string",
+                        "description": "Full address of the headquarters.",
+                        "nullable": true,
+                        "example": "1 RUE EXEMPLE 75001 PARIS"
+                    },
+                    "headquarters_postal_code": {
+                        "type": "string",
+                        "description": "Postal code of the headquarters.",
+                        "nullable": true,
+                        "example": "75001"
+                    },
+                    "headquarters_city": {
+                        "type": "string",
+                        "description": "City of the headquarters.",
+                        "nullable": true,
+                        "example": "PARIS"
+                    },
+                    "headcount_band_code": {
+                        "type": "string",
+                        "description": "Sirene employee band code.",
+                        "nullable": true,
+                        "example": "11"
+                    },
+                    "headcount_band": {
+                        "type": "string",
+                        "description": "Employee band in plain English.",
+                        "nullable": true,
+                        "example": "10 to 19 employees"
+                    },
+                    "headcount_year": {
+                        "type": "string",
+                        "description": "Year of the employee band.",
+                        "nullable": true,
+                        "example": "2024"
+                    },
+                    "company_category": {
+                        "type": "string",
+                        "description": "Company size category: PME, ETI or GE.",
+                        "nullable": true,
+                        "example": "PME"
+                    },
+                    "company_category_label": {
+                        "type": "string",
+                        "description": "Company size category in English.",
+                        "nullable": true,
+                        "example": "SME (small or medium-sized enterprise)"
+                    },
+                    "establishments_total": {
+                        "type": "integer",
+                        "description": "Number of establishments.",
+                        "nullable": true,
+                        "example": 2
+                    },
+                    "establishments_open": {
+                        "type": "integer",
+                        "description": "Number of open establishments.",
+                        "nullable": true,
+                        "example": 1
+                    },
+                    "is_sole_trader": {
+                        "type": "boolean",
+                        "description": "True if the legal unit is a sole trader (entrepreneur individuel).",
+                        "nullable": true,
+                        "example": false
+                    },
+                    "managers": {
+                        "type": "array",
+                        "description": "Managers and officers: names and roles only (no birth data).",
+                        "items": {
+                            "type": "object"
+                        },
+                        "nullable": true,
+                        "example": [
+                            {
+                                "name": "Jane Doe",
+                                "role": "President de SAS",
+                                "type": "individual"
+                            }
+                        ]
+                    },
+                    "registry_last_update": {
+                        "type": "string",
+                        "description": "Last update timestamp reported by the registry.",
+                        "nullable": true,
+                        "example": "2026-12-29T10:13:57"
+                    },
+                    "registry_url": {
+                        "type": "string",
+                        "description": "Public page of the company on the official Annuaire des Entreprises.",
+                        "nullable": true,
+                        "example": "https://annuaire-entreprises.data.gouv.fr/entreprise/123456789"
+                    },
+                    "requested_establishment": {
+                        "type": "object",
+                        "description": "When the input was a SIRET: the matching establishment.",
+                        "properties": {
+                            "siret": {
+                                "type": "string",
+                                "description": "Requested SIRET.",
+                                "nullable": true,
+                                "example": "12345678900012"
+                            },
+                            "is_headquarters": {
+                                "type": "boolean",
+                                "description": "True if the requested SIRET is the headquarters.",
+                                "nullable": true,
+                                "example": true
+                            },
+                            "status": {
+                                "type": "string",
+                                "description": "Status of the establishment.",
+                                "nullable": true,
+                                "example": "active"
+                            },
+                            "address": {
+                                "type": "string",
+                                "description": "Address of the establishment.",
+                                "nullable": true,
+                                "example": "1 RUE EXEMPLE 75001 PARIS"
+                            }
+                        },
+                        "required": [],
+                        "additionalProperties": true,
+                        "nullable": true,
+                        "example": {
+                            "siret": "12345678900012",
+                            "is_headquarters": true,
+                            "status": "active"
+                        }
+                    }
+                },
+                "required": [],
+                "additionalProperties": true,
+                "nullable": true,
+                "example": {
+                    "siren": "123456789",
+                    "name": "EXAMPLE COMPANY",
+                    "status": "active"
+                }
+            },
+            "name_match": {
+                "type": "object",
+                "description": "When the input was a company name: how the name was matched and the other candidates returned by the registry.",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "Name searched.",
+                        "nullable": true,
+                        "example": "Example Company"
+                    },
+                    "matched_siren": {
+                        "type": "string",
+                        "description": "SIREN of the company selected.",
+                        "nullable": true,
+                        "example": "123456789"
+                    },
+                    "exact_name_match": {
+                        "type": "boolean",
+                        "description": "True if the selected company's name equals the query after normalisation.",
+                        "nullable": true,
+                        "example": true
+                    },
+                    "candidates": {
+                        "type": "array",
+                        "description": "Up to 5 candidates returned by the registry search.",
+                        "items": {
+                            "type": "object"
+                        },
+                        "nullable": true,
+                        "example": []
+                    }
+                },
+                "required": [],
+                "additionalProperties": true,
+                "nullable": true,
+                "example": {
+                    "query": "Example Company",
+                    "matched_siren": "123456789",
+                    "exact_name_match": true
+                }
+            },
+            "bodacc": {
+                "type": "object",
+                "description": "BODACC legal announcements for the company (when includeBodacc is true).",
+                "properties": {
+                    "announcements_total": {
+                        "type": "integer",
+                        "description": "Number of BODACC announcements found.",
+                        "nullable": true,
+                        "example": 3
+                    },
+                    "by_category": {
+                        "type": "object",
+                        "description": "Count of announcements per category.",
+                        "properties": {},
+                        "required": [],
+                        "additionalProperties": true,
+                        "nullable": true,
+                        "example": {
+                            "modification": 2,
+                            "creation": 1
+                        }
+                    },
+                    "events": {
+                        "type": "array",
+                        "description": "Announcements, newest first: collective proceedings, strike-offs, modifications, creations, accounts filings, sales.",
+                        "items": {
+                            "type": "object"
+                        },
+                        "nullable": true,
+                        "example": []
+                    }
+                },
+                "required": [],
+                "additionalProperties": true,
+                "nullable": true,
+                "example": {
+                    "announcements_total": 3
+                }
+            },
+            "bodacc_error": {
+                "type": "string",
+                "description": "Set if BODACC could not be read; the rest of the record is still delivered.",
+                "nullable": true,
+                "example": null
+            },
+            "risk_flags": {
+                "type": "array",
+                "description": "Risk flags: closed, collective_proceedings, strike_off_notice, recent_creation (<1 year), no_employees, headquarters_closed.",
+                "items": {
+                    "type": "object"
+                },
+                "nullable": true,
+                "example": []
+            },
+            "risk_level": {
+                "type": "string",
+                "description": "Highest severity among risk flags: high, medium or low.",
+                "nullable": true,
+                "example": "low",
+                "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                ]
+            },
+            "claims_verification": {
+                "type": "array",
+                "description": "One result per submitted claim: verified, partial, contradicted or unverifiable, with the registry field, value, source URL and SHA-256.",
+                "items": {
+                    "type": "object"
+                },
+                "nullable": true,
+                "example": [
+                    {
+                        "claim": "legal_form",
+                        "submitted": "SAS",
+                        "status": "verified"
+                    }
+                ]
+            },
+            "claims_summary": {
+                "type": "object",
+                "description": "Count of claims per status.",
+                "properties": {
+                    "verified": {
+                        "type": "integer",
+                        "description": "Claims exactly confirmed by the registry.",
+                        "nullable": true,
+                        "example": 5
+                    },
+                    "partial": {
+                        "type": "integer",
+                        "description": "Claims partly matching.",
+                        "nullable": true,
+                        "example": 0
+                    },
+                    "contradicted": {
+                        "type": "integer",
+                        "description": "Claims contradicted by the registry.",
+                        "nullable": true,
+                        "example": 0
+                    },
+                    "unverifiable": {
+                        "type": "integer",
+                        "description": "Claims that cannot be checked.",
+                        "nullable": true,
+                        "example": 0
+                    },
+                    "total": {
+                        "type": "integer",
+                        "description": "Number of claims checked.",
+                        "nullable": true,
+                        "example": 5
+                    }
+                },
+                "required": [],
+                "additionalProperties": true,
+                "nullable": true,
+                "example": {
+                    "verified": 5,
+                    "partial": 0,
+                    "contradicted": 0,
+                    "unverifiable": 0,
+                    "total": 5
+                }
+            },
+            "all_claims_verified": {
+                "type": "boolean",
+                "description": "True if every submitted claim is verified.",
+                "nullable": true,
+                "example": true
+            },
+            "sources": {
+                "type": "array",
+                "description": "Official sources used, with URL, retrieval time and SHA-256 of the raw response bytes.",
+                "items": {
+                    "type": "object"
+                },
+                "nullable": true,
+                "example": []
+            },
+            "proof": {
+                "type": "object",
+                "description": "How the SHA-256 proof is computed, plus the INSEE nomenclatures used for labels.",
+                "properties": {
+                    "algorithm": {
+                        "type": "string",
+                        "description": "Hash algorithm.",
+                        "nullable": true,
+                        "example": "SHA-256"
+                    },
+                    "method": {
+                        "type": "string",
+                        "description": "Explanation of the proof.",
+                        "nullable": true,
+                        "example": "Each SHA-256 is computed on the exact bytes of the official response at retrieval time."
+                    }
+                },
+                "required": [],
+                "additionalProperties": true,
+                "nullable": true,
+                "example": {
+                    "algorithm": "SHA-256"
+                }
+            },
+            "raw_sources": {
+                "type": "object",
+                "description": "Raw JSON responses of the sources, with managers' birth month/year removed (only when includeRawSources is true).",
+                "properties": {},
+                "required": [],
+                "additionalProperties": true,
+                "nullable": true,
+                "example": {}
+            },
+            "raw_sources_note": {
+                "type": "string",
+                "description": "Note about redaction of raw sources.",
+                "nullable": true,
+                "example": null
+            },
+            "charged": {
+                "type": "boolean",
+                "description": "True if this record is billable (company found). Not found, invalid and error records are free.",
+                "nullable": true,
+                "example": true
+            }
+        },
+        "required": [],
+        "additionalProperties": true
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "description": "Verification result per company at a glance",
+            "transformation": {
+                "fields": [
+                    "result",
+                    "identity.siren",
+                    "identity.name",
+                    "identity.status",
+                    "identity.legal_form_label",
+                    "identity.naf_code",
+                    "identity.creation_date",
+                    "identity.headquarters_address",
+                    "risk_level",
+                    "claims_summary",
+                    "retrieved_at"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "result": {
+                        "label": "Result",
+                        "format": "text"
+                    },
+                    "identity.siren": {
+                        "label": "SIREN",
+                        "format": "text"
+                    },
+                    "identity.name": {
+                        "label": "Company",
+                        "format": "text"
+                    },
+                    "identity.status": {
+                        "label": "Status",
+                        "format": "text"
+                    },
+                    "identity.legal_form_label": {
+                        "label": "Legal form",
+                        "format": "text"
+                    },
+                    "identity.naf_code": {
+                        "label": "NAF",
+                        "format": "text"
+                    },
+                    "identity.creation_date": {
+                        "label": "Created",
+                        "format": "text"
+                    },
+                    "identity.headquarters_address": {
+                        "label": "Headquarters",
+                        "format": "text"
+                    },
+                    "risk_level": {
+                        "label": "Risk",
+                        "format": "text"
+                    },
+                    "claims_summary": {
+                        "label": "Claims",
+                        "format": "object"
+                    },
+                    "retrieved_at": {
+                        "label": "Retrieved at",
+                        "format": "text"
+                    }
+                }
+            }
+        },
+        "claims": {
+            "title": "Claim checks",
+            "description": "Submitted claims and their verification status",
+            "transformation": {
+                "fields": [
+                    "identity.siren",
+                    "identity.name",
+                    "all_claims_verified",
+                    "claims_summary",
+                    "claims_verification"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "identity.siren": {
+                        "label": "SIREN",
+                        "format": "text"
+                    },
+                    "identity.name": {
+                        "label": "Company",
+                        "format": "text"
+                    },
+                    "all_claims_verified": {
+                        "label": "All verified",
+                        "format": "boolean"
+                    },
+                    "claims_summary": {
+                        "label": "Summary",
+                        "format": "object"
+                    },
+                    "claims_verification": {
+                        "label": "Claims",
+                        "format": "array"
+                    }
+                }
+            }
+        }
+    }
+}

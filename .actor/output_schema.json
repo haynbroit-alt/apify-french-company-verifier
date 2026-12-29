@@ -1,0 +1,19 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "French company verification results",
+    "description": "One record per input company: identity, BODACC events, risk flags, claim checks and SHA-256 proof.",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Verification results",
+            "description": "Dataset with one record per company.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run summary",
+            "description": "Counts of found, not found, invalid inputs and claim statuses.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}

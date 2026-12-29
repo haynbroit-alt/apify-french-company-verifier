@@ -1,0 +1,15 @@
+{
+    "actorKeyValueStoreSchemaVersion": 1,
+    "title": "Run summary",
+    "description": "Summary counts for the run.",
+    "collections": {
+        "summary": {
+            "title": "Summary",
+            "description": "Counts of processed entries, results and claim statuses.",
+            "key": "SUMMARY",
+            "contentTypes": [
+                "application/json"
+            ]
+        }
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "actorSpecification": 1,
+    "name": "french-company-verifier",
+    "title": "French Company Verifier (SIREN/SIRET) — official registry check with SHA-256 proof",
+    "description": "Verify French companies by SIREN, SIRET or name against the official registers (Sirene/RNE via API Recherche d'entreprises, BODACC). Identity, managers, legal events, risk flags, deterministic claim checks (verified/partial/contradicted) and SHA-256 proof of each source. Built for KYB, supplier due diligence and AI agents.",
+    "version": "0.1",
+    "meta": {
+        "templateId": "python-empty",
+        "generatedBy": "Grok Bot"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json",
+        "keyValueStore": "./key_value_store_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,157 @@
+[
+ {
+  "claim": "legal_form",
+  "modified_value": "SARL",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "legal_form",
+  "modified_value": "5711",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "legal_form",
+  "modified_value": "SA",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "naf",
+  "modified_value": "62.01Z",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "naf",
+  "modified_value": "82.11Y",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "status",
+  "modified_value": "closed",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "status",
+  "modified_value": "cessée",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "created",
+  "modified_value": "2023-04-29",
+  "status": "partial",
+  "ok": true
+ },
+ {
+  "claim": "created",
+  "modified_value": "2022-04-28",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "created",
+  "modified_value": "2024",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "managers",
+  "modified_value": [
+   "Arthur Dupont"
+  ],
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "managers",
+  "modified_value": [
+   "Arthur Mensch",
+   "Jean Inconnu"
+  ],
+  "status": "partial",
+  "ok": true
+ },
+ {
+  "claim": "address",
+  "modified_value": "16 rue des Halles 75001 Paris",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "address",
+  "modified_value": "15 rue des Halles 69001 Lyon",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "name",
+  "modified_value": "Mistral AI SAS France Groupe",
+  "status": "partial",
+  "ok": true
+ },
+ {
+  "claim": "name",
+  "modified_value": "Mistral IA",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "siren",
+  "modified_value": "952418326",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "siret",
+  "modified_value": "95241832500026",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "vat",
+  "modified_value": "FR96952418325",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "city",
+  "modified_value": "Lyon",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "postal_code",
+  "modified_value": "75002",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "legal_form",
+  "registry_field_modified": "nature_juridique=5499",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "naf",
+  "registry_field_modified": "activite_principale=62.01Z",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "status",
+  "registry_field_modified": "etat_administratif=C",
+  "status": "contradicted",
+  "ok": true
+ },
+ {
+  "claim": "created",
+  "registry_field_modified": "date_creation=2023-04-27",
+  "status": "partial",
+  "ok": true
+ }
+]

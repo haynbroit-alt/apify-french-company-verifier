@@ -1,0 +1,46 @@
+{
+    "title": "French Company Verifier input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "companies": {
+            "title": "Companies (SIREN, SIRET, VAT number or name)",
+            "type": "array",
+            "description": "List of companies to verify. Each item is a SIREN (9 digits), a SIRET (14 digits), a French VAT number (FR + 11 digits), a company name, or an object {\"siren\": \"...\", \"claims\": {...}} to check statements about the company. Example: [\"552032534\", \"Mistral AI\", {\"siren\": \"952418325\", \"claims\": {\"legal_form\": \"SAS\", \"status\": \"active\"}}].",
+            "editor": "json",
+            "prefill": [
+                "552032534",
+                {
+                    "siren": "952418325",
+                    "claims": {
+                        "legal_form": "SAS",
+                        "naf": "82.11Z",
+                        "status": "active",
+                        "created": "2023-04-28"
+                    }
+                }
+            ]
+        },
+        "includeBodacc": {
+            "title": "Include BODACC legal announcements",
+            "type": "boolean",
+            "description": "Fetch BODACC announcements (collective proceedings, strike-offs, modifications, creations, accounts filings) and use them for risk flags. Default: true.",
+            "default": true
+        },
+        "includeRawSources": {
+            "title": "Include raw source responses",
+            "type": "boolean",
+            "description": "Attach the raw JSON responses of the official sources to each record (managers' birth month/year removed). Default: false.",
+            "default": false
+        },
+        "maxCompanies": {
+            "title": "Maximum number of companies",
+            "type": "integer",
+            "description": "Optional cap on the number of entries processed in this run (useful to control cost).",
+            "minimum": 1
+        }
+    },
+    "required": [
+        "companies"
+    ]
+}
